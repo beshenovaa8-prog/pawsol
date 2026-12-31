@@ -1,3 +1,4 @@
+import {gift,imported} from './gift.js'
 import {motion} from './motion.js'
 import meta from './edition.js'
 import {files,savePhoto} from './storage.js'
@@ -21,7 +22,13 @@ export function prepareBook(){
   if(memory)return Promise.resolve(memory)
   if(!loading)loading=files(key).then(async rows=>{
     const file=rows[0]?.file
-    if(!file)return null
+    if(!file){
+      const bytes=await gift()
+      if(!bytes||bytes.byteLength!==meta.size)return null
+      await entry(bytes,meta.spine[0])
+      try{await savePhoto(key,bytes);imported()}catch{}
+      return memory=bytes
+    }
     const bytes=file instanceof Blob?await file.arrayBuffer():file
     if(bytes.byteLength!==meta.size)return null
     await entry(bytes,meta.spine[0])

@@ -1,12 +1,14 @@
+import mapArt from './map-art.js'
 // Illustrator coordinates, measured from the top left. Text uses baselines.
 const pos=(x,y)=>`left:${x/11.25}%;top:${y/24.36}%`
 function line(text,x,y,size,weight=900,angle=0){
   return `<span class="line" style="${pos(x,y)};font-size:${size/11.25}cqw;font-weight:${weight};transform:rotate(${angle}deg)">${text}</span>`
 }
 function art(file,x,y,width,angle=0,to='',label=''){
-  const ext=file.startsWith('map/')?'webp':'png'
+  const asset=file==='passport'?'passport':'02_Assets/'+file
+  const src=mapArt[asset+'.png']||asset+'.webp'
   const tag=to?'button':'div'
-  return `<${tag} class="art" style="${pos(x,y)};width:${width/11.25}%;transform:rotate(${angle}deg)" ${to?`data-go="${to}" aria-label="${label}"`:''}><img alt="" src="${file==='passport'?'passport':'02_Assets/'+file}.${ext}"></${tag}>`
+  return `<${tag} class="art" style="${pos(x,y)};width:${width/11.25}%;transform:rotate(${angle}deg)" ${to?`data-go="${to}" aria-label="${label}"`:''}><img alt="" src="${src}"></${tag}>`
 }
 const logo=line('pawsol.',75,164,51.25)
 export const back=(label='КАРТА')=>`<button class="back" data-back>← ${label}</button>`
