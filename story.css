@@ -1,0 +1,46 @@
+.lessons li{padding:0;height:auto;min-height:0}
+.lessons .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;text-align:left;min-height:36cqw;padding:5cqw 29cqw 5cqw 5cqw;gap:3cqw;overflow-wrap:anywhere}
+.card strong{width:100%;line-height:1.2}
+.card.long strong{font-size:5.25cqw}
+.lessons .card small{position:static;margin:0}
+.lessons .card svg{position:absolute;width:24cqw;right:2.5cqw;top:50%;transform:translateY(-50%)}
+.story section{padding:max(3cqw,env(safe-area-inset-top)) 6.4cqw max(6cqw,env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100cqh;overflow-wrap:anywhere}
+.story header,.story .meter{display:flex;align-items:center;gap:2cqw}
+.story .meter{flex:1}
+.meter i{height:1.25cqw;flex:1;border-radius:4cqw;background:#17171725}
+.story .meter i{overflow:hidden}
+.story .meter i::before{content:'';display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--time-frame) ease-in-out}
+.story .meter .filled::before{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.story .meter i::before{transition:none}}
+.story section{touch-action:pan-y pinch-zoom}
+.story-stage{position:relative;flex:1;min-height:0;overflow:clip}
+.story-stage .reading{position:absolute;inset:0;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom}
+.story-stage .reading[inert]{pointer-events:none}
+.story header button{font-size:9cqw;width:44px;height:44px;line-height:1}
+.story h1{font-size:9cqw;line-height:1.08;margin:6cqw 0 5cqw}
+.story p{line-height:1.42;white-space:pre-line;margin:4cqw 0}
+.story figure{margin:5cqw auto;width:55cqw}
+.story svg{display:block;width:100%}
+.scene{--grass:#8cbf59;--leaves:#32864d;--red:#ee463c;border-radius:5cqw}
+.scene.dog{--grass:#c9bd76;--leaves:#82783c;--red:#a89453}
+.story .tabs{margin:4cqw 0}
+.story .tabs button{font-size:4.7cqw}
+.story .hint{font-size:4.1cqw}
+.story details{font-size:4.4cqw}
+.story summary,.story a{display:block;padding:3cqw 0;cursor:pointer;text-decoration:underline;color:inherit}
+.lessons:not(.training) li:nth-child(-n+2) .card{padding-right:31cqw}
+.lessons:not(.training) li:nth-child(3) strong{white-space:pre-line}
+.story figure{width:72cqw}
+.story figure svg{max-height:31cqh}
+.story h1:focus{outline:none}
+.training .card{padding-right:31cqw}
+.story section{height:100cqh}
+.story .reading{flex:1;min-height:0;overflow-y:auto;line-height:1.52;font-size:clamp(16px,4.6cqw,18px)}
+.story .reading p{line-height:1.52}
+.story .reading .hint{font-size:16px}
+.story .reading b{font-size:15px}
+.story header{flex:none}
+.story .practice summary{display:inline-block;font-size:15px;line-height:1.4;padding:8px 0}
+.story .practice p{font-size:16px;margin:4px 0 12px}
+
+.lessons .card img{position:absolute;width:26cqw;height:26cqw;right:2cqw;top:50%;transform:translateY(-50%);object-fit:contain}

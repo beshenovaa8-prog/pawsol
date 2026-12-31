@@ -1,0 +1,19 @@
+.alternate{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1;transition:opacity var(--time-dissolve) ease-in-out}
+[data-alternate] .alternate{opacity:1}
+:is(.lime,.lilac)>.action{z-index:2;transition:color var(--time-dissolve),background-color var(--time-dissolve),scale var(--time-press),opacity var(--time-press)}
+.lime[data-alternate]>.action{background:#fff8e9;color:black}
+.lilac[data-alternate]>.action{background:black;color:white}
+button{transition:opacity var(--time-press) ease-out;-webkit-tap-highlight-color:transparent}
+button[data-held]{opacity:.78}
+:is(.action,.cream,.pill,.card,.edition,.snap,.accept,.open,.read),button.art img{transition:scale var(--time-press) ease-out,opacity var(--time-press) ease-out}
+button:is(.action,.cream,.pill,.card,.edition,.snap,.accept,.open,.read,.art):is([data-held],:active):not(:disabled){opacity:1}
+:is(.action,.cream,.pill,.card,.edition,.snap,.accept,.open,.read):is([data-held],:active):not(:disabled),button.art:is([data-held],:active) img{scale:.97}
+:is(.action,.cream,.pill,.card,.edition,.snap,.accept,.open,.read)[data-held]::before{content:"";position:absolute;inset:-1.55%;pointer-events:auto}
+.window.shot::after{content:"";position:absolute;inset:0;background:white;pointer-events:none;animation:camera-flash var(--time-flash) ease-out forwards}
+@keyframes camera-flash{from{opacity:.55}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  button,button.art img,.alternate,main>.action{transition:none!important;scale:none!important}
+  :is(.action,.cream,.pill,.card,.edition,.snap,.accept,.open,.read)[data-held]::before{display:none}
+  button[data-held]:not(:disabled){opacity:.82!important}
+  .window.shot::after{animation:none;background:transparent;box-shadow:inset 0 0 0 2px var(--cream);border-radius:inherit}
+}

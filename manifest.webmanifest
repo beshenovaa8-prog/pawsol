@@ -1,0 +1,31 @@
+{
+  "name": "PAWSOL",
+  "short_name": "PAWSOL",
+  "lang": "ru",
+  "id": "/pawsol/",
+  "start_url": "/pawsol/",
+  "scope": "/pawsol/",
+  "display": "standalone",
+  "theme_color": "#0059f3",
+  "background_color": "#b6e910",
+  "icons": [
+    {
+      "src": "/pawsol/pwa/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pawsol/pwa/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pawsol/pwa/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
