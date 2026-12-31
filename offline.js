@@ -1,5 +1,5 @@
 const BASE="/pawsol/"
-const CACHE="pawsol-pages-static-77b3c70804a6ed6d9fd5"
+const CACHE="pawsol-pages-static-ea63d4daee24c6ee02cd"
 const ASSETS=["/pawsol/catalog.js","/pawsol/collection.js","/pawsol/covers.js","/pawsol/deform.js","/pawsol/edition.js","/pawsol/growth.js","/pawsol/landmarks.js","/pawsol/marking.js","/pawsol/measurements.js","/pawsol/motion.js","/pawsol/pages.js","/pawsol/photo-effects.js","/pawsol/photobooth.js","/pawsol/reading.js","/pawsol/storage.js","/pawsol/stories.js","/pawsol/story-art.js","/pawsol/story-data.js","/pawsol/timer.js","/pawsol/style.css","/pawsol/story.css","/pawsol/photo.css","/pawsol/epub.css","/pawsol/motion.css","/pawsol/passport.png","/pawsol/02_Assets/discoveries/mystery_box.png","/pawsol/02_Assets/documents/assol_inspector.png","/pawsol/02_Assets/library/assol_library.png","/pawsol/02_Assets/mail/paw_with_letter.png","/pawsol/02_Assets/map/books.png","/pawsol/02_Assets/map/camera.png","/pawsol/02_Assets/map/diary.png","/pawsol/02_Assets/map/envelope.png","/pawsol/02_Assets/map/house.png","/pawsol/02_Assets/map/secret_door.png","/pawsol/02_Assets/photobooth/camera_with_photostrip.png","/pawsol/02_Assets/splash/assol_closeup.png","/pawsol/02_Assets/splash/assol_sitting.png","/pawsol/03_Fonts/GolosText-Black.ttf","/pawsol/03_Fonts/GolosText-Medium.ttf","/pawsol/03_Fonts/GolosText-Regular.ttf","/pawsol/icons/attention.svg","/pawsol/icons/color-vision.svg","/pawsol/icons/cover.jpg","/pawsol/icons/down.svg","/pawsol/icons/drop.svg","/pawsol/icons/find.svg","/pawsol/icons/harness.svg","/pawsol/icons/lead.svg","/pawsol/icons/leave.svg","/pawsol/icons/marker.svg","/pawsol/icons/mat.svg","/pawsol/icons/name.svg","/pawsol/icons/paw.svg","/pawsol/icons/recall.svg","/pawsol/icons/sit.svg","/pawsol/icons/stay.svg","/pawsol/icons/super-nose.svg","/pawsol/icons/tail-language.svg","/pawsol/icons/touch.svg","/pawsol/vendor/fflate.js","/pawsol/vendor/pdf.js","/pawsol/vendor/worker.js","/pawsol/vendor/dog/dog-worker.js","/pawsol/vendor/dog/dog_face_landmarks_full.tflite","/pawsol/vendor/dog/dog_face_localizer.tflite","/pawsol/vendor/dog/lite.js","/pawsol/vendor/dog/litert_wasm_compat_internal.js","/pawsol/vendor/dog/litert_wasm_compat_internal.wasm","/pawsol/vendor/dog/litert_wasm_internal.js","/pawsol/vendor/dog/litert_wasm_internal.wasm","/pawsol/vendor/dog/utils.js","/pawsol/manifest.webmanifest","/pawsol/pwa/apple.png","/pawsol/pwa/192.png","/pawsol/pwa/512.png","/pawsol/pwa/maskable.png","/pawsol/index.html","/pawsol/main.js","/pawsol/epub.js"]
 // CACHE and ASSETS are generated from the exact published bytes.
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -9,11 +9,16 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
     while(queue.length){
       const path=queue.shift()
       const response=await fetch(path===BASE+'index.html'?BASE:path,{cache:'reload'})
-      if(!response.ok||response.redirected)throw Error(path)
+      if(!response.ok||response.redirected)throw Error('PAWSOL '+response.status+' '+path)
       await cache.put(path,response)
     }
   }
-  await Promise.all(Array.from({length:4},fill))
+  const results=await Promise.allSettled(Array.from({length:4},fill))
+  const failure=results.find(result=>result.status==='rejected')
+  if(failure){
+    await caches.delete(CACHE)
+    throw failure.reason
+  }
 })()))
 // Normal waiting lifecycle: do not replace the worker under an active editor.
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
