@@ -58,10 +58,14 @@ export async function gift(){
   if(!valid(ticket))return null
   const raw=Uint8Array.from(atob(ticket.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
-  const response=await fetch('./library-v1.bin',{credentials:'omit',referrerPolicy:'no-referrer'})
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),45000)
+  try{
+  const response=await fetch('./library-v1.bin',{signal:controller.signal,priority:'high',credentials:'omit',referrerPolicy:'no-referrer'})
   if(!response.ok)throw Error('book unavailable')
   const data=new Uint8Array(await response.arrayBuffer())
   return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))
+  }finally{clearTimeout(timer)}
 }
 export function imported(){
   try{sessionStorage.removeItem('pawsol-install')}catch{}
