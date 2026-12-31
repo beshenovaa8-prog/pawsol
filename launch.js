@@ -68,6 +68,26 @@ main.addEventListener('click',event=>{
 })
 window.addEventListener('popstate',render)
 if(!location.hash.startsWith('#setup/'))prepareBook().catch(()=>{})
-render()
+// A saved Home Screen URL can point at yesterday's route.
+function startAtEntrance(){
+  history.replaceState(null,'',location.pathname+location.search)
+  render()
+}
+let hiddenAt=0
+function resumeEntrance(){
+  if(!hiddenAt||document.hidden)return
+  const away=Date.now()-hiddenAt
+  hiddenAt=0
+  if(main.matches('.capture,.album,.viewer,.growth,.shelf,.reader,.epub,.story')||document.querySelector('dialog[open]'))return
+  if(away>=15000||main.className==='map'&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches))startAtEntrance()
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)hiddenAt=Date.now()
+  else resumeEntrance()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)resumeEntrance()})
+if(location.hash.startsWith('#setup/'))render()
+else startAtEntrance()
+
 
 if('serviceWorker' in navigator && window.isSecureContext)navigator.serviceWorker.register('/pawsol/offline.js',{scope:'/pawsol/',updateViaCache:'none'}).catch(()=>{})
