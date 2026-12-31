@@ -4,8 +4,9 @@ function line(text,x,y,size,weight=900,angle=0){
   return `<span class="line" style="${pos(x,y)};font-size:${size/11.25}cqw;font-weight:${weight};transform:rotate(${angle}deg)">${text}</span>`
 }
 function art(file,x,y,width,angle=0,to='',label=''){
+  const ext=file.startsWith('map/')?'webp':'png'
   const tag=to?'button':'div'
-  return `<${tag} class="art" style="${pos(x,y)};width:${width/11.25}%;transform:rotate(${angle}deg)" ${to?`data-go="${to}" aria-label="${label}"`:''}><img alt="" src="${file==='passport'?'passport':'02_Assets/'+file}.png"></${tag}>`
+  return `<${tag} class="art" style="${pos(x,y)};width:${width/11.25}%;transform:rotate(${angle}deg)" ${to?`data-go="${to}" aria-label="${label}"`:''}><img alt="" src="${file==='passport'?'passport':'02_Assets/'+file}.${ext}"></${tag}>`
 }
 const logo=line('pawsol.',75,164,51.25)
 export const back=(label='КАРТА')=>`<button class="back" data-back>← ${label}</button>`
